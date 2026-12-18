@@ -1,5 +1,5 @@
 {
-  "name": "tbs-server-app",
+  "name": "tbs-api",
   "version": "1.0.0",
   "description": "Ticket Booking Server (TBS) Server Side System",
   "homepage": "https://github.com/ignius299792458/tbs#readme",

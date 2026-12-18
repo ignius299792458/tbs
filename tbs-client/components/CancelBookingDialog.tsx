@@ -59,7 +59,7 @@ export function CancelBookingDialog({
       open={open}
       onOpenChange={(next) => !submitting && onOpenChange(next)}
     >
-      <DialogContent>
+      <DialogContent className="w-[calc(100%-2rem)] max-h-[90dvh] overflow-y-auto overflow-x-hidden p-6 sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>Release Ticket Hold?</DialogTitle>
           <DialogDescription>

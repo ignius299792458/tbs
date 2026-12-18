@@ -1,25 +1,12 @@
 import type { Request, Response } from "express";
 import {
   bookingIdParamSchema,
-  idempotencyKeySchema,
   payBookingSchema,
   uuidSchema,
 } from "../schema/booking.schema.js";
 import { paymentService } from "../services/payment.service.js";
 import { AppError } from "../../utils/errors.js";
-
-function extractIdempotencyKey(req: Request): string {
-  const parsed = idempotencyKeySchema.safeParse(req.header("Idempotency-Key"));
-  if (!parsed.success) {
-    throw new AppError(
-      400,
-      "MISSING_IDEMPOTENCY_KEY",
-      "A non-empty Idempotency-Key header is required",
-      parsed.error.issues,
-    );
-  }
-  return parsed.data;
-}
+import { extractIdempotencyKey } from "../../utils/idempotency-key.js";
 
 export const paymentController = {
   async payBooking(req: Request, res: Response): Promise<void> {
