@@ -29,7 +29,9 @@ export async function runExpirationReaperOnce(
   );
 
   if (ticketsRestored > 0) {
-    console.log(`[reaper] Reclaimed ${ticketsRestored} expired ticket(s)`);
+    console.log(
+      `[reaper]::[${new Date().toString()}] - Reclaimed ${ticketsRestored} expired ticket(s)`,
+    );
   }
 
   return ticketsRestored;

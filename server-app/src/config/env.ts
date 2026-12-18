@@ -5,9 +5,9 @@ const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
-  PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+  PORT: z.coerce.number().int().min(1).max(65535).default(3333),
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
-  CORS_ORIGINS: z.string().default("http://localhost:5173"),
+  CORS_ORIGINS: z.string().default("http://localhost:3000"),
   REQUEST_BODY_LIMIT: z.string().default("100kb"),
   HOLD_TTL_SECONDS: z.coerce.number().int().min(10).max(3600).default(300),
   PAYMENT_LEASE_SECONDS: z.coerce.number().int().min(5).max(300).default(60),

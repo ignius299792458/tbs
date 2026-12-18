@@ -21,10 +21,10 @@ interface SeedEvent {
 
 const seedEvents: SeedEvent[] = [
   {
-    name: "<Seed Data>: Neon Horizons World Tour 2027",
-    venue: "<Seed Data>: Madison Square Garden, New York, USA",
+    name: "Neon Horizons World Tour 2027",
+    venue: "Madison Square Garden, New York, USA",
     description:
-      "<Seed Data>: Headline stadium concert featuring full visual stage production.",
+      "Headline stadium concert featuring full visual stage production.",
     startsAt: new Date("2027-06-15T23:00:00Z"),
     tiers: [
       {
@@ -48,10 +48,10 @@ const seedEvents: SeedEvent[] = [
     ],
   },
   {
-    name: "<Seed Data>: Midnight Acoustic Sessions",
-    venue: "<Seed Data>: The O2 Arena, London, UK",
+    name: "Midnight Acoustic Sessions",
+    venue: "The O2 Arena, London, UK",
     description:
-      "<Seed Data>: An intimate live acoustic evening with guest orchestral strings.",
+      "An intimate live acoustic evening with guest orchestral strings.",
     startsAt: new Date("2027-07-22T19:30:00Z"),
     tiers: [
       {
