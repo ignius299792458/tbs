@@ -7,11 +7,6 @@ const envSchema = z.object({
     .default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
-  DB_POOL_MAX: z.coerce.number().int().min(1).max(100).default(20),
-  DB_SSL: z
-    .enum(["true", "false"])
-    .default("false")
-    .transform((v) => v === "true"),
   CORS_ORIGINS: z.string().default("http://localhost:5173"),
   REQUEST_BODY_LIMIT: z.string().default("100kb"),
   HOLD_TTL_SECONDS: z.coerce.number().int().min(10).max(3600).default(300),
