@@ -10,7 +10,7 @@ export function registerRoutes(app: Express): void {
   const apiV1Router = Router();
   apiV1Router.use("/events", eventRouter);
   apiV1Router.use("/bookings", bookingRouter);
-  apiV1Router.use("/bookings", paymentBookingRouter);
+  apiV1Router.use("/paymentbookings", paymentBookingRouter);
   apiV1Router.use("/payments", paymentRouter);
 
   app.use("/api/v1", apiV1Router);
