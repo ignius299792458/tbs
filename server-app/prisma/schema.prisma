@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String
+  venue       String
+  description String?
+  startsAt    DateTime @map("starts_at") @db.Timestamptz(6)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tiers    TicketTier[]
+  bookings Booking[]
+
+  // Natural key enables idempotent seeding without hardcoded UUIDs
+  @@unique([name, startsAt])
+  @@map("events")
+}
+
+model TicketTier {
+  id                String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  eventId           String @map("event_id") @db.Uuid
+  code              String
+  name              String
+  priceCents        Int    @map("price_cents")
+  totalQuantity     Int    @map("total_quantity")
+  availableQuantity Int    @map("available_quantity")
+
+  event        Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  bookingItems BookingItem[]
+
+  @@unique([eventId, code])
+  @@map("ticket_tiers")
+}
+
+model Booking {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  eventId           String    @map("event_id") @db.Uuid
+  contactEmail      String?   @map("contact_email")
+  contactPhone      String?   @map("contact_phone")
+  status            String
+  totalCents        Int       @map("total_cents")
+  currency          String    @default("USD") @db.Char(3)
+  paymentRef        String?   @map("payment_ref")
+  expiresAt         DateTime? @map("expires_at") @db.Timestamptz(6)
+  paymentLeaseUntil DateTime? @map("payment_lease_until") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  event           Event            @relation(fields: [eventId], references: [id])
+  items           BookingItem[]
+  payments        Payment[]
+  idempotencyKeys IdempotencyKey[]
+
+  @@map("bookings")
+}
+
+model BookingItem {
+  id             String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  bookingId      String @map("booking_id") @db.Uuid
+  tierId         String @map("tier_id") @db.Uuid
+  quantity       Int
+  unitPriceCents Int    @map("unit_price_cents")
+
+  booking Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  tier    TicketTier @relation(fields: [tierId], references: [id])
+
+  @@unique([bookingId, tierId])
+  @@index([tierId], map: "idx_booking_items_tier_id")
+  @@map("booking_items")
+}
+
+model Payment {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  bookingId      String   @map("booking_id") @db.Uuid
+  // bookingId serves as provider idempotency key so retries never double-charge
+  idempotencyKey String   @unique @map("idempotency_key")
+  paymentRef     String   @unique @map("payment_ref")
+  amountCents    Int      @map("amount_cents")
+  currency       String   @default("USD") @db.Char(3)
+  status         String
+  failureReason  String?  @map("failure_reason")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId], map: "idx_payments_booking_id")
+  @@map("payments")
+}
+
+model IdempotencyKey {
+  idempotencyKey String   @id @map("idempotency_key")
+  endpoint       String
+  requestHash    String   @map("request_hash")
+  bookingId      String?  @map("booking_id") @db.Uuid
+  responseStatus Int?     @map("response_status")
+  responseBody   Json?    @map("response_body")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@map("idempotency_keys")
+}
+
+model OutboxEvent {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  eventType   String    @map("event_type")
+  payload     Json
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("outbox_events")
+}
