@@ -273,17 +273,13 @@ export function EventDetailView({ eventId }: { eventId: string }) {
             </CardContent>
             <CardFooter className="flex-col gap-2">
               <Button
-                className="w-full"
+                className="w-full hover:cursor-pointer"
                 size="lg"
                 disabled={selectedLines.length === 0 || refreshing}
                 onClick={openReserveDialog}
               >
                 Continue to Reserve
               </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                Reserves atomically with zero double-booking. Prices shown in
-                USD.
-              </p>
             </CardFooter>
           </Card>
         </div>
