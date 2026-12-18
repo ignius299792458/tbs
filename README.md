@@ -7,8 +7,8 @@ Ticket Booking System (TBS) is a full-stack concert booking app using **Next.js*
 `Prerequisites`: _Node.js, npm, and Docker installed : if this all installed then run this scripts file and whole system will be ready._
 
 ```sh
-chmod +x script/boot_whole_system.sh
-./script/boot_whole_system.sh
+chmod +x scripts/boot_whole_system.sh
+./scripts/boot_whole_system.sh
 ```
 
 Then open **`http://localhost:3000`** — the top-right status pill should show a green **API Online** dot confirming the Client, Server and PostgreSQL are connected successfully.
