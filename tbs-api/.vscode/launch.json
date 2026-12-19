@@ -16,6 +16,23 @@
         "!**/node_modules/**"
       ],
       "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Debug Test",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/",
+      "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+      "args": [
+        "run",
+        "tests/concurrency-consistency.test.ts",
+        "--no-file-parallelism"
+      ],
+      "autoAttachChildProcesses": true,
+      "smartStep": true,
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "internalConsoleOptions": "neverOpen"
     }
   ]
 }
