@@ -30,7 +30,7 @@ All the detail regading the Non-Functional Requirements solutions are included i
 
 # 6. Server & Client Side Documentation
 
-- **API documentation (`tbs-api`):** See [`tbs-api/Readme.md`](./tbs-api/Readme.md).
-- **Client documentation (`tbs-client`):** See [`tbs-client/readme.md`](./tbs-client/readme.md).
+- **API documentation (`tbs-api`):** See [`tbs-api/README.md`](./tbs-api/README.md).
+- **Client documentation (`tbs-client`):** See [`tbs-client/README.md`](./tbs-client/README.md).
 
 For any issues or doubts, please contact: **bogatimahesh.dev@gmail.com**
