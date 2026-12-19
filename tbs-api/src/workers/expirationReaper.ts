@@ -48,7 +48,9 @@ export function startExpirationReaper(db: PrismaClient): ReaperHandle {
     activeRun = runExpirationReaperOnce(db)
       .then(() => undefined)
       .catch((err) => {
-        console.error("[reaper] Sweep failed:", err);
+        console.error(
+          `[reaper]::[${new Date().toString()}] Sweep failed: ${err}`,
+        );
       })
       .finally(() => {
         isRunning = false;
