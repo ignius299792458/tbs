@@ -7,7 +7,6 @@ Ticket Booking System (TBS) is a full-stack concert booking app using **Next.js*
 For any issues, bugs, or questions, contact:
 
 - **Email:** bogatimahesh.dev@gmail.com
-- **Phone:** +977 9865914788
 
 # 3. How to Run ?
 
